@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: strapi-postgresql
+  labels:
+    app: strapi-postgresql
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: strapi-postgresql
+  template:
+    metadata:
+      labels:
+        app: strapi-postgresql
+    spec:
+      containers:
+      - name: postgresql
+        image: postgres:13
+        ports:
+        - containerPort: 5432
+        env:
+        - name: POSTGRES_DB
+          value: strapidb
+        - name: POSTGRES_USER
+          value: strapi
+        - name: POSTGRES_PASSWORD
+          value: strapi123
+        volumeMounts:
+        - name: postgredb-storage
+          mountPath: /var/lib/postgresql/data
+      volumes:
+      - name: postgredb-storage
+        persistentVolumeClaim:
+          claimName: scrapi-pvc

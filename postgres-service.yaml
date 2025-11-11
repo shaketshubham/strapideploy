@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: strapi-postgresql
+  labels:
+    app: strapi-postgresql
+spec:
+  ports:
+  - port: 5432
+    targetPort: 5432
+  selector:
+    app: strapi-postgresql
+  type: ClusterIP
